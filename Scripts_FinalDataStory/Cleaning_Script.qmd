@@ -20,7 +20,6 @@ The data from the FAOSTAT Emission Database (unedited data) will be cleaned to o
  
 #install.packages("tidyverse")
 #install.packages("janitor")
-#install.packages("janitor")
 
 library(tidyverse)
 library(dplyr)
