@@ -1,0 +1,99 @@
+---
+title: "A Comparison of the Greenhouse Gas (GHG) Emissions Generated from Agrifood Systems for the Top 5 Producing Countries from 2001 to 2021"
+subtitle: "Data Cleaning"
+author: "Anaadi Pooran"
+execute:
+  echo: true #Include all code and output
+  output: true #Includes text results and figures
+  warning: false #Suppress code warnings
+  message: false #Suppress code messages
+---
+
+## Data Cleaning
+
+The data from the FAOSTAT Emission Database (unedited data) will be cleaned to only include relevant columns, that is those that show the country, year and amount of GHG emissions for agrifood systems produced for that year. Then the column names will be re-labeled. Also any irrelevant rows will be removed, such as world and regional data as these are not countries and are unrelated to the research question. Furthermore, only data between the relevant 20 year period, that is 2001 to 2021 will be kept.
+
+## Code & Output
+
+```{r}
+### Load packages###
+ 
+#install.packages("tidyverse")
+#install.packages("janitor")
+#install.packages("janitor")
+
+library(tidyverse)
+library(dplyr)
+library(janitor)
+```
+
+```{r}
+###Reading CSV file and viewing the data###
+
+unedited_data <-
+  read_csv("./Inputs_FinalDataStory/unedited_data.csv") #Reading data from csv file stored in folder
+
+head (unedited_data) #Viewing top 6 rows
+tail (unedited_data) #Viewing bottom 6 rows
+```
+
+```{r}
+###Cleaning the data to include only relevant columns###
+ 
+cleaned_data <- 
+   select(unedited_data, # Referencing the unedited data
+         REF_AREA_LABEL, # Selecting column with the country names
+         TIME_PERIOD, # Selecting column with the year
+         OBS_VALUE) # Selecting column with the amount of GHG emissions in kilotonnes for that year
+
+head(cleaned_data) # Viewing the top 6 rows of the selected data
+```
+```{r}
+###Relabeling column names in the cleaned data###
+
+cleaned_data <-
+cleaned_data |>
+  as_tibble() |>
+  clean_names() |>
+  mutate(
+    Country = ref_area_label, #Renaming country column
+    Year = time_period, #Renaming year column
+    Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes = obs_value #Renaming agrifood systems GHG emissions column
+    ) |>
+  select(Country, Year, Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes)
+
+head(cleaned_data) #Showing data with renamed columns
+```
+
+```{r}
+### Removing non-country data ###
+
+non_countries <- c( #List of non-countries 
+  "World",
+  "North America",
+  "South Asia",
+  "Western Sahara"
+)
+
+cleaned_data <- cleaned_data |> #filtering out non-country data
+  filter(!Country %in% non_countries)
+
+cleaned_data #Showing dataset with only country data
+```
+```{r}
+### Filtering Data to only includes the years from 2001 to 2021###
+
+cleaned_data <- cleaned_data |>
+  filter(Year %in% 2001:2021) # Only including rows with the year from 2001 to 2021
+
+cleaned_data #Showing the cleaned data
+```
+
+```{r}
+###Create CSV File of Cleaned Data###
+
+write.csv(cleaned_data,
+          "./Outputs_FinalDataStory/Data/cleaned_data.csv",
+          row.names = FALSE)
+```
+
