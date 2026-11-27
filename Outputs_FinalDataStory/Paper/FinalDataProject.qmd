@@ -1,4 +1,5 @@
 ---
+<<<<<<< HEAD
 title: "A Comparison of the Greenhouse Gas (GHG) Emissions Generated from Agrifood Systems for the Top 5 Producing Countries from 2001 to 2021"
 subtitle: "SOCI502 - Final Data Project"
 author: "Anaadi Pooran"
@@ -7,5 +8,9 @@ execute:
   output: true #Includes text results and figures
   warning: false #Suppress code warnings
   message: false #Suppress code messages
+=======
+title: "FinalDataProject"
+format: html
+>>>>>>> c8754ae22a0075298d59438ec3e7fac55fac0df9
 ---
 
