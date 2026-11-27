@@ -11,7 +11,7 @@ execute:
 
 ## Data Cleaning
 
-The data from the FAOSTAT Emission Database (unedited data) will be cleaned to only include relevant columns, that is those that show the country, year and amount of GHG emissions for agrifood systems produced for that year. Then the column names will be re-labeled. Also any irrelevant rows will be removed, such as world and regional data as these are not countries and are unrelated to the research question. Furthermore, only data between the relevant 20 year period, that is 2001 to 2021 will be kept.
+The data from the FAOSTAT Emission Database (unedited data) will be cleaned to only include relevant columns, that is those that show the country, year and amount of GHG emissions for agrifood systems produced for that year. Then the column names will be re-labeled. Also any irrelevant rows will be removed, such as world and regional data as these are not countries and are unrelated to the research question. Furthermore, only data between the relevant 20 year period, that is 2001 to 2021 will be kept.Lastly, a csv file called cleaned_data will be created and saved in the Data sub-folder of the Outputs_FinalDataProject folder. 
 
 ## Code & Output
 
