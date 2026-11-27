@@ -9,3 +9,56 @@ execute:
   message: false #Suppress code messages
 ---
 
+## Tests
+
+The class of each column will be checked to ensure that values are of the right class.Any strange or unique values in the dataset will be examined via another test  using "unique()". Further tests using "validator" will be used to ensure that the data in some columns adheres to certain rules.
+
+## Code & Output
+
+```{r}
+### Load Packages###
+
+#install.packages("validate")
+#install.packages("tidyverse")
+
+
+library(tidyverse)
+library(dplyr)
+library(validate)
+```
+```{r}
+### Reading data from csv file stored in folder###
+
+cleaned_data <-
+  read_csv("../Outputs_FinalDataStory/Data/cleaned_data.csv") 
+
+head(cleaned_data)
+```
+
+
+```{r}
+### Test to check the class of all columns###
+
+class(cleaned_data$Country) #Checking the class of the country column
+class(cleaned_data$Year) #Checking the class if the year column
+class(cleaned_data$Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes) #Checking the class of the GHG emissions column
+```
+```{r}
+###Test to check for any strange values in year and country columns###
+
+unique(cleaned_data$Country) #Checking country names in columns
+unique(cleaned_data$Year) #Checking for strange values in years
+```
+```{r}
+rules <- validator(
+  is.numeric(Year), #Checking if the column is numeric
+  is.character(Country),#Checking if the column a character
+  is.numeric(Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes), #Checking if the column is numeric
+  Year %in% 2001:2021 #Checking if the years between 2001:2021
+)
+
+out <- confront(cleaned_data, rules)
+
+summary(out)
+```
+
