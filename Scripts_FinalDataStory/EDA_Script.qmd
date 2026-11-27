@@ -9,3 +9,127 @@ execute:
   message: false #Suppress code messages
 ---
 
+## Exploratory Data Analysis (EDA) 
+
+Three exploratory graphs will be created to help better understand the data. First, a line graph of the GHG Emission for all the countries. This will broadly demonstrate which countries are the top 5 producers of GHG emissions for agri-food systems. Once the top 5 producers are identified, a graph of the average amount GHG emissions for agrifoods systems over the 20 year period for the top 5 producing countries will be plotted, this will illustrate which country produces the overall highest amount of GHG emissions for agrifood systems. Lastly, a bar chart showing the net difference in GHG emissions in agrifood systems for the top 5 producing countries between 2001 and 2021 will be plot. This will illustrate how much countries increased or decreased their overall GHG emissions for agrifood systems over the 20 year period.
+
+## Code & Output
+
+```{r}
+### Load Packages###
+
+#install.packages("ggrepel")
+
+library(ggplot2)
+library(readr)
+library(ggrepel)
+
+```
+
+```{r}
+### Reading Cleaned Data from the CSV file###
+
+cleaned_data <-
+  read_csv("../Outputs_FinalDataStory/Data/cleaned_data.csv") #Reading csv for cleaned data
+
+cleaned_data #Showing the cleaned data
+
+```
+
+```{r}
+###Using popular functions to get a look at the data###
+
+head(cleaned_data) #Showing the first 6 rows of cleaned data
+
+tail(cleaned_data) #Showing the last 6 rows of cleaned data
+
+cleaned_data |>
+  slice_sample(n = 5) #Showing a section containing 5 rows of cleaned data
+
+glimpse(cleaned_data) #Showing an overview of the cleaned dataframe
+
+summary(cleaned_data) #Showing summary data of the cleaned data
+```
+
+```{r}
+###Plotting a line graph###
+    
+label_data <- cleaned_data |> #Creating data for labels using the top 5 countriesproducing GHG eimssions
+  group_by(Country) |>
+  slice_max(Year, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  slice_max(Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes, n = 5)
+
+cleaned_data |> #Creating line graph 
+  ggplot(aes( 
+    x = Year,
+    y = Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes,
+    group = Country
+  )) +
+  geom_line(alpha = 0.2) +
+  geom_text_repel( #Preventing text from overlapping in the labels
+    data = label_data, #Including the previously created data for labels for the top 5 countries
+    aes(
+      x = Year, #Assigning x axis data
+      y = Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes, #Assigning y axis data
+      label = Country #Assigning label data
+    )
+  ) +
+  labs(  
+    title = "Greenhouse Gas (GHG) Emissions for Agrifood Systems by Countries Between 2001 and 2021",#Adding a graph title
+    x = "Year", #Renaming x axis
+    y = "Agrifood Systems GHG Emissions CO2eq (Kilotonnes)" #Renaming y axis
+  ) +
+  theme_minimal()
+
+```
+
+```{r}
+### Bar average GHG Emissions for agrifood systems for the top 5 producing countries between 2001 and 2021###
+
+top5 <- c("China", "Brazil", "India", "United States", "Indonesia") #Establishing the top 5 countries
+
+mean_top5 <- cleaned_data |> #Calculating the average agrifood systems GHG emissions over the 20 year period for the top 5 producing countries
+  filter(Country %in% top5) |>
+  group_by(Country) |>
+  summarise(Mean_Emissions = mean(Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes, na.rm = TRUE))
+
+ggplot(mean_top5, aes(x = reorder(Country, Mean_Emissions), y = Mean_Emissions, fill = Country)) + #Creating a bar chart using the mean data previously created
+  geom_col() +
+  coord_flip() +
+  labs(
+    title = "Average GHG Emissions for Agrifood Systems for the Top 5 Producing Countries Between 2001 and 2021", #Adding a graph title
+    x = NULL, #Assigning x axis data
+    y = "Average Agrifood Systems GHG Emissions CO2eq (Kilotonnes)" #Assigning y axis data
+  ) +
+  theme_minimal() 
+```
+
+```{r}
+### Bar chart showing the net difference in GHG emissions in agrifood systems for the top 5 producing countries between 2021 and 2001###
+
+change_top5 <- cleaned_data |> #Creating data that showing the difference in GHG emission for the top 5 producing countries between 2021 and 2001
+  filter(Country %in% top5, Year %in% c(2001, 2021)) |>
+  pivot_wider( #Creating wide data format
+    names_from = Year,
+    values_from = Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes,
+    names_prefix = "y"
+  ) |>
+  mutate(
+    Change = y2021 - y2001,
+    Direction = ifelse(Change >= 0, "Increase", "Decrease")
+  )
+
+ggplot(change_top5, aes(x = reorder(Country, Change), y = Change, fill = Direction)) + #Creating the bar chart form the previously created wide data
+  geom_col() +
+  coord_flip() +
+  scale_y_continuous(labels = scales::comma) +
+  scale_fill_manual(values = c("Increase" = "firebrick", "Decrease" = "steelblue")) + #Adding color to distinguished between increase and decrease
+  labs( #Adding graph title and labels to axis 
+    title = "Change in Agrifood Systems GHG Emissions Between 2021 and 2001 for Top 5 Producing Countries",
+    x = NULL,
+    y = "Change in Emissions (Kilotonnes)",
+    fill = NULL
+  ) +
+  theme_minimal()
+```
