@@ -79,6 +79,7 @@ cleaned_data <- cleaned_data |> #filtering out non-country data
 
 cleaned_data #Showing dataset with only country data
 ```
+
 ```{r}
 ### Filtering Data to only includes the years from 2001 to 2021###
 
@@ -92,7 +93,7 @@ cleaned_data #Showing the cleaned data
 ###Create CSV File of Cleaned Data###
 
 write.csv(cleaned_data,
-          "./Outputs_FinalDataStory/Data/cleaned_data.csv",
+          "../Outputs_FinalDataStory/Data/cleaned_data.csv",
           row.names = FALSE)
 ```
 
