@@ -1,5 +1,11 @@
 ---
-title: "Tests_Script"
-format: html
+title: "A Comparison of the Greenhouse Gas (GHG) Emissions Generated from Agrifood Systems for the Top 5 Producing Countries from 2001 to 2021"
+subtitle: "Tests"
+author: "Anaadi Pooran"
+execute:
+  echo: true #Include all code and output
+  output: true #Includes text results and figures
+  warning: false #Suppress code warnings
+  message: false #Suppress code messages
 ---
 
