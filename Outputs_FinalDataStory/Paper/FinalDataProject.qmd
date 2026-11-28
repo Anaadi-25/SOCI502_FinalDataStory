@@ -4,6 +4,7 @@ subtitle: "SOCI502 - Final Data Project"
 author: "Anaadi Pooran"
 execute:
   echo: false #Supress all code and output
+  echo: false #Include all code and output
   output: true #Includes text results and figures
   warning: false #Suppress code warnings
   message: false #Suppress code messages
