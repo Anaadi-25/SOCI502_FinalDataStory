@@ -23,6 +23,8 @@ Three exploratory graphs will be created to help better understand the data. Fir
 library(ggplot2)
 library(readr)
 library(ggrepel)
+library(dplyr)
+library(tidyr)
 
 ```
 
