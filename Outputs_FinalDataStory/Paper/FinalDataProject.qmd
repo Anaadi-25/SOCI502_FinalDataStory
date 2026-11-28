@@ -2,6 +2,7 @@
 title: "A Comparison of the Greenhouse Gas (GHG) Emissions Generated from Agrifood Systems for the Top 5 Producing Countries from 2001 to 2021"
 subtitle: "SOCI502 - Final Data Project"
 author: "Anaadi Pooran"
+bibliography: reference.bib
 execute:
   echo: false #Supress all code and output
   echo: false #Include all code and output
