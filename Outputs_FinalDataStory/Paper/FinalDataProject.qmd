@@ -10,41 +10,148 @@ execute:
   message: false #Suppress code messages
 ---
 
-# Abstract
+## Abstract
 
-# Question
+(Might remove)
+
+## Question
 
 How does greenhouse gas (GHG) emissions from agrifood systems for the top 5 producing countries differ and change over the 20-year period from 2001 to 2021?
 
-# Introduction
+## Introduction
 
 As the effects of climate change from increased natural disaster to rising sea-level, rages on, it becomes paramount that countries around world unify to curb these effects by making a conscious unified effort to reduce global warming. The Paris Agreement was established for this exact reason, and it attempts to encourage countries to set climate targets that collectively keep global warming below a 2 degrees Celsius increase, a threshold that climate scientists and policy makers postulate would have severe and irreversible impacts on natural and human systems. As part of this unified effort countries are required by the United Nations Framework Convention on Climate Change (UNFCCC) to report their GHG emissions. This is particularly helpful in understanding whether efforts are being made to reduce GHG emissions. However, for some sectors such as agrifood systems a reduction in GHG emissions while necessary is particularly difficult given its necessary and nuanced nature.
 
 Agriculture is one of the biggest producers of GHG emissions, accounting for roughly one third of the global GHG emissions [@fao_agrifood_2025]. Therefore, reducing emissions in this sector is paramount. Understanding the ability of countries in reducing these emissions from this sector can be useful is gaging collectively how much effort is required to reduce global warming. Given that countries disproportionately produce GHG emissions with some countries producing very little and other large amounts, focusing on the countries with the highest GHG emission form agrifoods systems especially over a significant period of time can give insights into how well collective efforts to reduce GHG emission in this sector has been. As such this data story examines how GHG emissions from agrifood systems for the top 5 producing countries differ and change over the 20-year period from 2001 to 2021 in an attempt to understand how seriously efforts to curb global warming are being taken on the national and global level.
 
-# Data
+## Data
 
 The data that was used was sourced from an API from the World Bank Group that provides free and open access to global development data. The specific dataset used comes from the FAOSTAT Emissions Database put together by the Food and Agricultural Organisation of the United Nations (FAO) [@wb_agrifood_ghg]. The dataset compiles GHG emissions for agrifoods systems for countries as well as regional and global aggregates from 1961 to 2021 in carbon dioxide (CO2) equivalent units measured in kilotonnes for each year. The activities for which GHG emissions were reported for includes all those associated with farms such as crop and livestock production, reporting was also done for activities associated with the land use change such as deforestation and those from pre- and post-production food processes including but not limited to manufacturing fertilizers, food processing, transport and packaging. For all these activities, the greenhouse gases that data was collected for includes methane (CH4), nitrous oxide (N2O), and carbon dioxide (CO2) emissions, as well as fluorinated gases (F-gases) from industrial processes [@wb_emissions_total]. The data was collected and collated for the FAOSTAT Emission Database from the United Nations Framework Convention on Climate Change (UNFCCC) data portals via countries GHG National Inventories (NGHGI) or extracted from their Biennial Update Reports (BURs). It is important to note that countries self-report their emissions based on guidelines from the Intergovernmental Panel on Climate Change (IPCC) in these reports.
 
 Potentially the biggest limitation to the data collected within the FAOSTAT Emissions Database in regard to agrifood systems emissions is it was created based on GHG emissions that countries self-reported and although there are protocols in place to guide how to collect such data the ability of countries to adequately follow and adhere to these protocols are unknown and dependent on many factors such as political interests, socio-economic status and resources allocated for reporting. This limits in the data in a number of ways and brings into question whether the GHG emissions for countries could be comparable to each other if the ability to collect such data is not the same for every country. For instance, a country with substantial wealth could allocate significantly more resources to reporting as compared to a war-torn country where resources is scarcely channelled in this area, thereby leading to a situation that could result in some under reporting. Additionally, the extent to which countries are under or over reporting GHG emissions is largely unknown and so cannot be adjusted for. Some countries given things like high corruption within governments may choose to either over or under report values for various reasons like political interests. This further bring into question the accuracy of the values reported. Another factor that puts into question the validity of the GHG emission for agrifoods systems for countries in the how farms and pre-and post-production systems were defined, it is unclear whether initiatives like agroforestry, smaller holder and peasant farmers, local and/or informal food processing and distribution networks were considered. Furthermore, changes in reporting protocols and methodology could affect the quantities of GHG emissions reported for over the years, an non-standard approach could lead to values that are not equally comparable to each other, for instance if deforestation is included after 2010 the values countries previously reported pre 2010 would not be not equally comparable to those collected after 2010. As such, while the dataset has good intentions that sets out to map countries GHG emission for agri-food systems the actual data it draws from is highly questionable and so any further analysis using this data should be aware that the number and values may not be as accurate and valid as it seems.
 
-# Method
+## Method
 
 Using RStudio in conjunction with GitHub, to create a shared repository, the FAOSTAT Emissions Database was used to produce a dataset from which a series of graphs were created that showcase the top 5 producing countries of GHG emissions for agrifood systems over the 20-year period from 2001 to 2021. Cleaning of the available data in the FAOSTAT Emissions Database involved creating a dataset with three columns Country, Year and Agrifood System GHG Emissions CO2eq (Kilotonnes). It also entailed filtering out GHG emission data to only contain that of countries, that is no regional or world data and none for years before 2001 and after 2021. The cleaning script as well as the tests and exploratory data analysis (EDA) scripts can be found in the GitHub repository for this project, which is linked here.
 
 The cleaned dataset was then used to plot a line graph of Agrifood System GHG Emissions CO2eq (Kilotonnes) for each year from 2001 to 2021 for each country. This line graph was used to identify the top 5 countries producing GHG emissions from agrifood systems. Once these countries were identified a bar chart of the average GHG emissions over the 20-year period for these countries was created so as to compare these values. Lastly, another bar chart is created to demonstrate the difference between GHG emissions for agrifood systems from the year 2021 and 2001 for each of the top 5 producing countries to as to examine which of these were making the most effort to curb their GHG emission from agrifood systems.
 
-# Results
+## Results
 
-The cleaned dataset is used to create the graphs below and the code used to produce these graphs are also included. The first graph demonstrates the agrifood systems GHG emissions for all the countries. From this graph the top 5 producing countries are identified as China, Brazil, India, the United States and Indonesia. Only labels for the top 5 countries were included in the graph to prevent overlap of labels for the other countries. This graph displays the average GHG emissions for agrifood systems for the top 5 producing countries over the 20-year period from 2001 to 2021. China agrifood systems produced the largest quantities of GHG emissions over this period followed by Brazil and then India. It should be noted that there is a significant difference between the amounts of GHG emissions between India and Brazil, with Brazil having more than a 100000 kilotonnes difference. Following India is the United States not to far behind and then Indonesia whose agrifoods systems out of the 5 produced the least GHG emissions.
+The cleaned dataset is used to create the graphs below and the code used to produce these graphs are also included.
+
+```{r}
+### Load Packages###
+
+#install.packages("ggrepel")
+
+library(ggplot2)
+library(readr)
+library(ggrepel)
+library(dplyr)
+library(tidyr)
+
+```
+
+```{r}
+### Reading Cleaned Data from the CSV file###
+
+cleaned_data <-
+  read_csv("../Data/cleaned_data.csv") #Reading csv for cleaned data
+```
+
+```{r}
+###Plotting a line graph###
+    
+label_data <- cleaned_data |> #Creating data for labels using the top 5 countriesproducing GHG eimssions
+  group_by(Country) |>
+  slice_max(Year, n = 1, with_ties = FALSE) |>
+  ungroup() |>
+  slice_max(Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes, n = 5)
+
+cleaned_data |> #Creating line graph 
+  ggplot(aes( 
+    x = Year,
+    y = Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes,
+    group = Country
+  )) +
+  geom_line(alpha = 0.2) +
+  geom_text_repel( #Preventing text from overlapping in the labels
+    data = label_data, #Including the previously created data for labels for the top 5 countries
+    aes(
+      x = Year, #Assigning x axis data
+      y = Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes, #Assigning y axis data
+      label = Country #Assigning label data
+    )
+  ) +
+  labs(  
+    title = "Greenhouse Gas (GHG) Emissions for Agrifood Systems by Countries Between 2001 and 2021",#Adding a graph title
+    x = "Year", #Renaming x axis
+    y = "Agrifood Systems GHG Emissions CO2eq (Kilotonnes)" #Renaming y axis
+  ) +
+  theme_minimal()
+```
+
+The first graph demonstrates the agrifood systems GHG emissions for all the countries. From this graph the top 5 producing countries are identified as China, Brazil, India, the United States and Indonesia. Only labels for the top 5 countries were included in the graph to prevent overlap of labels for the other countries.
+
+```{r}
+### Bar Chart showing average GHG Emissions for agrifood systems for the top 5 producing countries between 2001 and 2021###
+
+top5 <- c("China", "Brazil", "India", "United States", "Indonesia") #Establishing the top 5 countries
+
+mean_top5 <- cleaned_data |> #Calculating the average agrifood systems GHG emissions over the 20 year period for the top 5 producing countries
+  filter(Country %in% top5) |>
+  group_by(Country) |>
+  summarise(Mean_Emissions = mean(Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes, na.rm = TRUE))
+
+ggplot(mean_top5, aes(x = reorder(Country, Mean_Emissions), y = Mean_Emissions, fill = Country)) + #Creating a bar chart using the mean data previously created
+  geom_col() +
+  coord_flip() +
+  labs(
+    title = "Average GHG Emissions for Agrifood Systems for the \nTop 5 Producing Countries Between 2001 and 2021", #Adding a graph title
+    x = NULL, #Assigning x axis data
+    y = "Average Agrifood Systems GHG Emissions CO2eq (Kilotonnes)" #Assigning y axis data
+  ) +
+  theme_minimal() 
+```
+
+This graph displays the average GHG emissions for agrifood systems for the top 5 producing countries over the 20-year period from 2001 to 2021. China agrifood systems produced the largest quantities of GHG emissions over this period followed by Brazil and then India. It should be noted that there is a significant difference between the amounts of GHG emissions between India and Brazil, with Brazil having more than a 100000 kilotonnes difference. Following India is the United States not to far behind and then Indonesia whose agrifoods systems out of the 5 produced the least GHG emissions.
+
+```{r}
+### Bar chart showing the net difference in GHG emissions in agrifood systems for the top 5 producing countries between 2021 and 2001###
+
+change_top5 <- cleaned_data |> #Creating data that showing the difference in GHG emission for the top 5 producing countries between 2021 and 2001
+  filter(Country %in% top5, Year %in% c(2001, 2021)) |>
+  pivot_wider( #Creating wide data format
+    names_from = Year,
+    values_from = Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes,
+    names_prefix = "y"
+  ) |>
+  mutate(
+    Change = y2021 - y2001,
+    Direction = ifelse(Change >= 0, "Increase", "Decrease")
+  )
+
+ggplot(change_top5, aes(x = reorder(Country, Change), y = Change, fill = Direction)) + #Creating the bar chart form the previously created wide data
+  geom_col() +
+  coord_flip() +
+  scale_y_continuous(labels = scales::comma) +
+  scale_fill_manual(values = c("Increase" = "firebrick", "Decrease" = "steelblue")) + #Adding color to distinguished between increase and decrease
+  labs(
+  title = "Change in Agrifood Systems GHG Emissions Between \n2021 and 2001 for Top 5 Producing Countries",
+  x = NULL,
+  y = "Change in Emissions (Kilotonnes)",
+  fill = NULL
+  ) +
+  theme_minimal()
+```
 
 The final graphs shows the difference in GHG emissions from agrifood systems for the top 5 producing countries between 2001 and 2021 to show the change for these countries over time. China shows the largest increase in GHG emissions form agrifoods systems over the 20-year period followed by India and Indonesia. The United States also shows a small increase. Surprisingly, the Brazil showed the largest decrease in GHG emissions form agrifood systems over the 20-period.
 
 Overall, the graphs were able to demonstrate the top 5 countries producing GHG emissions form agrifood systems. The average amounts each country produced compared to the over the 20 year period and the difference
 
-# Discussion
+## Discussion
 
+## Conclusion
 
-
-# Conclusion
-
+## References
