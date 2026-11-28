@@ -24,13 +24,14 @@ The data from the FAOSTAT Emission Database (unedited data) will be cleaned to o
 library(tidyverse)
 library(dplyr)
 library(janitor)
+library(readr)
 ```
 
 ```{r}
 ###Reading CSV file and viewing the data###
 
 unedited_data <-
-  read_csv("./Inputs_FinalDataStory/unedited_data.csv") #Reading data from csv file stored in folder
+  read_csv("../Inputs_FinalDataStory/unedited_data.csv") #Reading data from csv file stored in folder
 
 head (unedited_data) #Viewing top 6 rows
 tail (unedited_data) #Viewing bottom 6 rows
