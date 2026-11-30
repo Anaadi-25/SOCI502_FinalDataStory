@@ -38,7 +38,7 @@ The cleaned dataset was then used to plot a line graph of Agrifood System GHG Em
 
 ## Results
 
-The cleaned dataset is used to create the graphs below and the code used to produce these graphs are also included.
+The cleaned dataset was used to create the graphs below, and the code used to produce these graphs is also included.
 
 ```{r}
 ### Load Packages###
@@ -92,7 +92,7 @@ cleaned_data |> #Creating line graph
   theme_minimal()
 ```
 
-The first graph demonstrates the agrifood systems GHG emissions for all the countries. From this graph the top 5 producing countries are identified as China, Brazil, India, the United States and Indonesia. Only labels for the top 5 countries were included in the graph to prevent overlap of labels for the other countries.
+The first graph demonstrates the agrifood systems GHG emissions for all countries. From this graph, the top 5 producing countries were identified as China, Brazil, India, the United States, and Indonesia. Only labels for the top 5 countries were included in the graph to prevent overlap with labels for the other countries, where the lines cluster.
 
 ```{r}
 ### Bar Chart showing average GHG Emissions for agrifood systems for the top 5 producing countries between 2001 and 2021###
@@ -115,7 +115,7 @@ ggplot(mean_top5, aes(x = reorder(Country, Mean_Emissions), y = Mean_Emissions, 
   theme_minimal() 
 ```
 
-This graph displays the average GHG emissions for agrifood systems for the top 5 producing countries over the 20-year period from 2001 to 2021. China agrifood systems produced the largest quantities of GHG emissions over this period followed by Brazil and then India. It should be noted that there is a significant difference between the amounts of GHG emissions between India and Brazil, with Brazil having more than a 100000 kilotonnes difference. Following India is the United States not to far behind and then Indonesia whose agrifoods systems out of the 5 produced the least GHG emissions.
+This graph displays the average GHG emissions for agrifood systems for the top 5 producing countries over the 20-year period from 2001 to 2021. China's agrifood systems produced the largest quantities of GHG emissions over this period, followed by Brazil and then India. It should be noted that there is a significant difference between the amounts of GHG emissions produced by India and Brazil, with Brazil having more than a 100,000-kilotonne difference. Following India is the United States, not too far behind, and then Indonesia, whose agrifood systems, out of the 5, produced the least GHG emissions.
 
 ```{r}
 ### Bar chart showing the net difference in GHG emissions in agrifood systems for the top 5 producing countries between 2021 and 2001###
@@ -146,9 +146,9 @@ ggplot(change_top5, aes(x = reorder(Country, Change), y = Change, fill = Directi
   theme_minimal()
 ```
 
-The final graphs shows the difference in GHG emissions from agrifood systems for the top 5 producing countries between 2001 and 2021 to show the change for these countries over time. China shows the largest increase in GHG emissions form agrifoods systems over the 20-year period followed by India and Indonesia. The United States also shows a small increase. Surprisingly, the Brazil showed the largest decrease in GHG emissions form agrifood systems over the 20-period.
+The final graph shows the difference in GHG emissions from agrifood systems for the top 5 producing countries between 2001 and 2021 to show the change in emissions for these countries over time. China shows the largest increase in GHG emissions from agrifood systems over the 20-year period, followed by India and Indonesia. The United States also shows a small increase. Surprisingly, Brazil showed the largest decrease in GHG emissions from agrifood systems over the 20-year period.
 
-Overall, the graphs were able to demonstrate the top 5 countries producing GHG emissions form agrifood systems. The average amounts each country produced compared to the over the 20 year period and the difference
+Overall, the graphs were able to demonstrate the top 5 countries producing GHG emissions from agrifood systems, the average amounts each country produced compared to each other over the 20-year period, and the change in GHG emissions from agrifood systems between 2001 and 2021.
 
 ## Discussion
 
