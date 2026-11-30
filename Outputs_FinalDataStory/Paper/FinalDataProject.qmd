@@ -12,7 +12,7 @@ execute:
 
 ## Abstract
 
-(Might remove)
+(Should this section  be included given the I already crossed the word limit)
 
 ## Question
 
@@ -152,6 +152,12 @@ Overall, the graphs were able to demonstrate the top 5 countries producing GHG e
 
 ## Discussion
 
+The graphs created help answer the question of “how does greenhouse gas (GHG) emissions from agrifood systems for the top 5 producing countries differ and change over the 20-year period from 2001 to 2021?” by drawing from data the FAOSTAT Emission Database to demonstrate firstly the top 5 countries producing GHG emissions  from agrifoods systems, secondly how the average amounts of GHG emission from agrifood systems vary across the 5 countries for the 20 year period and lastly how the GHG emissions from agrifood systems changed between 2021 and 2001.  This information in particularly useful as it shows which countries need to focus the most on reducing their GHG emissions from agrifoods systems as wells as those that have made significant changes to reduce their emissions over the 20 year and the countries that have increased their emissions even though there should have been an effort to decrease them. However, while this can be useful information for high level decision-making for example in policy, the source of data, its collection and wrangling should all be considered. 
+
+The graphs the values from the graphs are based on an estimate of the GHG emissions for agrifood systems that has been self-reported for countries. As previously mentions in the data section issues like changes in reporting protocols and methodologies over time, biases in reporting, under and overreporting and ambiguity around what constitutes as agrifood systems all affect the data in ways that are unknown and so the accuracy and validity of these graphs are questionable. However, given that the data comes from a reputable source, that is the FAO, hopefully their data wrangling is ethical and could constitute to fairly reliable values. Although the ability to confidently claim that the data used to create the graph and therefore the information derived from the graphs is accurate is not one that can be made from this data story. 
+
 ## Conclusion
+
+(Should this section  be included given the I already crossed the word limit?)
 
 ## References
