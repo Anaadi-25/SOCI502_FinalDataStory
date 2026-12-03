@@ -10,10 +10,6 @@ execute:
   message: false #Suppress code messages
 ---
 
-## Abstract
-
-(Should this section  be included given the I already crossed the word limit?)
-
 ## Question
 
 How does greenhouse gas (GHG) emissions from agrifood systems for the top 5 producing countries differ and change over the 20-year period from 2001 to 2021?
