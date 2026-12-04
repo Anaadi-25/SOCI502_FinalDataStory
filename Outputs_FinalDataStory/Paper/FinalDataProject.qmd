@@ -26,9 +26,9 @@ The data that was used was sourced from an API from the World Bank Group that pr
 
 Potentially the biggest limitation to the data collected within the FAOSTAT Emissions Database in regard to agrifood systems emissions is that it was created based on GHG emissions that countries self-reported, and although there are protocols in place to guide how to collect such data, the ability of countries to adequately follow and adhere to these protocols is unknown and dependent on many factors such as political interests, socio-economic status, and resources allocated for reporting. This limits the data in a number of ways and brings into question whether the GHG emissions for countries are comparable to each other if the ability to collect such data is not the same for every country. For instance, a country with substantial wealth could allocate significantly more resources to reporting as compared to a war-torn country where resources are scarcely channelled toward this area, thereby leading to a situation that could result in some underreporting. Additionally, the extent to which countries are under- or over-reporting GHG emissions is largely unknown and so cannot be adjusted for. Some countries, given things like high corruption within governments, may choose to either over- or under-report values for various reasons, such as political interests. This further brings into question the accuracy of the values reported. Another factor that puts into question the validity of the GHG emissions for agrifood systems for countries is how farms and pre- and post-production systems were defined. It is unclear whether initiatives like agroforestry, smallholder and peasant farmers, local and/or informal food processing, and distribution networks were considered. Furthermore, changes in reporting protocols and methodologies could affect the quantities of GHG emissions reported over the years. A non-standard approach could lead to values that are not equally comparable to each other. For instance, if deforestation was only included after 2010, the values countries previously reported before 2010 would not be equally comparable to those collected after 2010. As such, while the dataset has good intentions and sets out to map countries' GHG emissions for agrifood systems, the actual data it draws from is highly questionable, and so any further analysis using this data should be aware that the numbers and values may not be as accurate and valid as they seem.
 
-## Method
+## Methodology
 
-Using RStudio in conjunction with GitHub to create a shared repository, the FAOSTAT Emissions Database was used to produce a dataset from which a series of graphs were created that showcase the top 5 producing countries of GHG emissions for agrifood systems over the 20-year period from 2001 to 2021. Cleaning of the available data in the FAOSTAT Emissions Database involved creating a dataset with three columns: Country, Year, and Agrifood System GHG Emissions CO2eq (Kilotonnes). It also entailed filtering out GHG emissions data to only contain that of countries, that is, no regional or world data, and none for years before 2001 and after 2021. The cleaning script, as well as the tests and exploratory data analysis (EDA) scripts, can be found in the GitHub repository for this project, which is linked here.
+Using RStudio in conjunction with GitHub to create a shared repository, the FAOSTAT Emissions Database was used to produce a dataset from which a series of graphs were created that showcase the top 5 producing countries of GHG emissions for agrifood systems over the 20-year period from 2001 to 2021. Cleaning of the available data in the FAOSTAT Emissions Database involved creating a dataset with three columns: Country, Year, and Agrifood System GHG Emissions CO2eq (Kilotonnes). It also entailed filtering out GHG emissions data to only contain that of countries, that is, no regional or world data, and none for years before 2001 and after 2021. The cleaning script, as well as the tests and exploratory data analysis (EDA) scripts, can be found in the GitHub repository for this project, which is linked [here](https://github.com/Anaadi-25/SOCI502_FinalDataStory.git). All analyses were conducted in R [@R], using the packages tidyverse [@tidyverse], dplyr [@dplyr], tidyr [@tidyr], readr [@readr], janitor [@janitor], validate [@validate], ggplot2 [@ggplot2] and ggrepel [@ggrepel] for data cleaning, exploratory data analysis, testing and visualisation across these scripts and the final data story.
 
 The cleaned dataset was then used to plot a line graph of Agrifood System GHG Emissions CO2eq (Kilotonnes) for each year from 2001 to 2021 for each country. This line graph was used to identify the top 5 countries producing GHG emissions from agrifood systems. Once these countries were identified, a bar chart of the average GHG emissions over the 20-year period for these countries was created so as to compare these values. Lastly, another bar chart was created to demonstrate the difference between GHG emissions for agrifood systems in the years 2001 and 2021 for each of the top 5 producing countries so as to examine which of these countries was making the most effort to curb its GHG emissions from agrifood systems.
 
@@ -39,11 +39,8 @@ The cleaned dataset was used to create the graphs below, and the code used to pr
 ```{r}
 ### Load Packages###
 
-#install.packages("ggrepel")
-
 library(ggplot2)
 library(readr)
-library(ggrepel)
 library(dplyr)
 library(tidyr)
 
@@ -151,6 +148,6 @@ The data shown in the graphs are based on estimates of GHG emissions from agrifo
 
 ## Conclusion
 
-(Should this section  be included given the I already crossed the word limit?)
+(Should this section be included given the I already crossed the word limit?)
 
 ## References
