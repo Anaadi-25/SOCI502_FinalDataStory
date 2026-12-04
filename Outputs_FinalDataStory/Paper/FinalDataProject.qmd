@@ -59,33 +59,30 @@ cleaned_data <-
 ```{r}
 ###Plotting a line graph###
     
-label_data <- cleaned_data |> #Creating data for labels using the top 5 countriesproducing GHG eimssions
+label_data <- cleaned_data |> #Creating data for labels using the top 5 countries producing GHG emissions
   group_by(Country) |>
   slice_max(Year, n = 1, with_ties = FALSE) |>
   ungroup() |>
   slice_max(Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes, n = 5)
 
+top_lines <- cleaned_data |>
+  filter(Country %in% label_data$Country) #Creating data for labels to color the lines for the top 5 producing countries
+
 cleaned_data |> #Creating line graph 
   ggplot(aes( 
     x = Year,
     y = Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes,
-    group = Country
+    group = Country,
   )) +
   geom_line(alpha = 0.2) +
-  geom_text_repel( #Preventing text from overlapping in the labels
-    data = label_data, #Including the previously created data for labels for the top 5 countries
-    aes(
-      x = Year, #Assigning x axis data
-      y = Agrifood_System_GHG_Emissions_CO2eq_Kilotonnes, #Assigning y axis data
-      label = Country #Assigning label data
-    )
-  ) +
+  geom_line(data = top_lines, aes(colour = Country #Adding color to the lines of the top 5 producing countries 
+  )) +
   labs(  
     title = "Greenhouse Gas (GHG) Emissions for Agrifood Systems by Countries Between 2001 and 2021",#Adding a graph title
     x = "Year", #Renaming x axis
     y = "Agrifood Systems GHG Emissions CO2eq (Kilotonnes)" #Renaming y axis
   ) +
-  theme_minimal()
+  theme_minimal() 
 ```
 
 The first graph demonstrates the agrifood systems GHG emissions for all countries. From this graph, the top 5 producing countries were identified as China, Brazil, India, the United States, and Indonesia. Only labels for the top 5 countries were included in the graph to prevent overlap with labels for the other countries, where the lines cluster.
